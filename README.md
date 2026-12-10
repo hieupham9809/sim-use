@@ -223,7 +223,7 @@ When `ADB_SERVER_SOCKET` points at an adb server on another machine (`tcp:<host>
 All device-scoped commands accept `--device <ID>` (optional when only one simulator is booted). Three command layers:
 
   * **Top-level** — cross-platform verbs: `ui`, `tap`, `long-press`, `swipe`, `touch`, `multi-touch`, `type`, `paste`, `button`, `gesture`, `keyboard-state`, `screenshot`, `record-video`, `stream-video`, `app-state`. Same flags on iOS and Android; physical iOS devices route through `ui`, `tap` and `screenshot` only (the rest reject with the reason — see the [capability matrix](#physical-ios-devices)).
-  * **`sim-use ios <verb>`** — iOS-Simulator-only: `key`, `key-combo`, `key-sequence`, `batch`, `rotate`, `fold`.
+  * **`sim-use ios <verb>`** — iOS-Simulator-only: `key`, `key-combo`, `key-sequence`, `batch`, `rotate`, `fold`, `hardware-keyboard`.
   * **`sim-use android <verb>`** — Android-only: `init`, `devices`, `ping`, `scroll`.
   * **`sim-use ios-device <verb>`** — physical-iOS-only: `devices`, `ui`, `screenshot`, `tap` (experimental). Peer of `ios`/`android`; also accepts ECIDs and the hierarchy tuning flags the top level doesn't carry.
 
@@ -312,6 +312,15 @@ Probe whether the software keyboard is visible. This is useful for keyboard-depe
 ```bash
 sim-use keyboard-state --device $UDID        # soft | hidden; non-zero means probe failure
 sim-use keyboard-state --json --device $UDID # {"ok":true,"data":{"visible":true, ...}}
+```
+
+On an iOS simulator, focus a text field and disconnect the simulated hardware keyboard to use the native keys. The setting applies to that simulator after the command exits. If a test depends on visible or hidden keys, run `keyboard-state` after the animation. A successful `connect` or `disconnect` confirms that CoreSimulator accepted the setting. The software keyboard can stay visible after `connect`.
+
+```bash
+sim-use ios hardware-keyboard disconnect --device "$UDID"
+sim-use keyboard-state --device "$UDID"
+sim-use ios hardware-keyboard connect --device "$UDID"
+sim-use keyboard-state --device "$UDID"
 ```
 
 ### Hardware buttons
@@ -615,7 +624,7 @@ A device is addressed by UDID or ECID, and `--device` is optional only when exac
 | `type`, `paste` | ✅ | ✅ | ❌ no text-input channel yet |
 | `button`, `keyboard-state` | ✅ | ✅ | ❌ |
 | `record-video`, `stream-video` | ✅ | ✅ | ❌ use `screenshot` |
-| `ios key` / `key-combo` / `key-sequence` / `batch` | ✅ | ❌ | ❌ |
+| `ios key` / `key-combo` / `key-sequence` / `batch` / `hardware-keyboard` | ✅ | ❌ | ❌ |
 | `app-state` | ✅ | ✅ | ❌ |
 
 Pass a physical UDID to a `sim-use ios <verb>` (simulator-only by contract) and it fails fast with a pointer back to the routed verbs.

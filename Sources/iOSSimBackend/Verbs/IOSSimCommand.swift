@@ -51,6 +51,7 @@ public struct IOSSimCommand: ParsableCommand {
             IOSSimRecordVideoCommand.self,
             IOSSimStreamVideoCommand.self,
             // iOS-only verbs — reachable only here.
+            IOSSimHardwareKeyboardCommand.self,
             IOSSimKeyCommand.self,
             IOSSimKeyComboCommand.self,
             IOSSimKeySequenceCommand.self,

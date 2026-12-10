@@ -85,6 +85,7 @@ Every byte of command output you read costs context. Defaults that keep the loop
 | Swipe | `sim-use swipe --from 50,500 --to 350,500 --device <UDID>` |
 | Pinch zoom in | `sim-use gesture pinch-out --device <UDID>` (two-finger spread) |
 | Rotate (two-finger gesture) | `sim-use gesture rotate-cw --angle 90 --device <UDID>` |
+| Show native keys in a focused field (iOS Simulator) | If listed in `sim-use ios --help`, run `sim-use ios hardware-keyboard disconnect --device <UDID>`. Use `connect` to reconnect. After either action, check visibility with `keyboard-state`. |
 | Rotate the device (iOS) | `sim-use ios rotate landscape-left --device <UDID>` — interface names as the `App:` header prints them; re-run `ui` after |
 | Fold / unfold (iPhone Duo) | `sim-use ios fold closed\|open --device <UDID>`; `sim-use ios fold --device <UDID>` reports which display is active; re-run `ui` after |
 | Record evidence GIF | `sim-use record-video --output demo.gif --device <UDID>` — stop with SIGINT/SIGTERM (never SIGKILL); transcodes after stop; auto-plays inline in PRs; add `--gif-markers` for START/END loop-boundary cards |

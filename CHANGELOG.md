@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-iOS input now reports when reliable delivery requires the per-device daemon. The bundled skill now explains the Duo cover screenshot fix and stdin behavior by CLI version.
+You can now connect and disconnect the simulated hardware keyboard on iOS. iOS input now reports when reliable delivery requires the per-device daemon. The bundled skill now explains the Duo cover screenshot fix and stdin behavior by CLI version.
+
+### Added
+
+- Use `ios hardware-keyboard disconnect` or `connect` to test text input with either hardware keyboard setting. Use `keyboard-state` to check whether the native keys are visible.
 
 ### Changed
 
