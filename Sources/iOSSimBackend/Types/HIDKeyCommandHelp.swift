@@ -19,14 +19,18 @@ import Foundation
 /// caller learns the canonical form.
 public enum HIDKeyCommandHelp {
     public static func androidUnsupportedMessage(verb: String, udid: String) -> String {
-        """
-        `\(verb)` is not supported on Android (\(udid)). The iOS implementation \
+        androidUnsupportedMessage(verb: verb, udid: udid, guidance: """
+        The iOS implementation \
         injects USB HID keycodes, which third-party Android apps cannot do. \
         On Android, use:
           sim-use button {home,back,recents,power} --udid \(udid)   # navigation keys
           sim-use type "..." --udid \(udid)                          # arbitrary text (UTF-8, multi-line)
           sim-use paste "..." --replace --udid \(udid)               # clipboard-driven input
         For Enter, embed "\\n" in the text passed to `type`.
-        """
+        """)
+    }
+
+    public static func androidUnsupportedMessage(verb: String, udid: String, guidance: String) -> String {
+        "`\(verb)` is not supported on Android (\(udid)). \(guidance)"
     }
 }

@@ -39,7 +39,10 @@ public struct IOSSimHardwareKeyboardCommand: SimUseExecutableCommand {
     public mutating func resolveDeferredArguments() throws {
         try device.resolve()
         guard !PlatformRouter.looksLikeAndroid(device.resolved) else {
-            throw CLIError(errorDescription: "hardware-keyboard requires an iOS Simulator UDID.")
+            throw CLIError(errorDescription: HIDKeyCommandHelp.androidUnsupportedMessage(
+                verb: "ios hardware-keyboard", udid: device.resolved,
+                guidance: "Use an iOS Simulator UDID to change its hardware keyboard connection."
+            ))
         }
     }
 

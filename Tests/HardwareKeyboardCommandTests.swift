@@ -23,6 +23,10 @@ struct HardwareKeyboardCommandTests {
 
     @Test func rejectsAndroid() throws {
         var command = try IOSSimHardwareKeyboardCommand.parse(["connect", "--device", "emulator-5554"])
-        #expect(throws: (any Error).self) { try command.resolveDeferredArguments() }
+        #expect {
+            try command.resolveDeferredArguments()
+        } throws: { error in
+            error.localizedDescription == "`ios hardware-keyboard` is not supported on Android (emulator-5554). Use an iOS Simulator UDID to change its hardware keyboard connection."
+        }
     }
 }
